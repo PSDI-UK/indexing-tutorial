@@ -34,14 +34,16 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## What you will learn
-    - What OPTIMADE is
-    - What an endpoint is
-    - How to query using Python
-    - How filtering works
-    - Pagination
-    - Selecting fields
-    - Practical exercises
+    ## By the end of this tutorial, you will be able to:
+
+    - Understand what the OPTIMADE API is and why it is useful
+    - Navigate OPTIMADE endpoints and interpret their responses
+    - Construct queries using a web browser and `curl`
+    - Apply filters to search for specific data
+    - Control result size using pagination (`page_limit`, `page_offset`)
+    - Select only the fields you need with `response_fields`
+    - Query OPTIMADE APIs programmatically using Python
+    - Build simple, reproducible data retrieval workflows
     """)
     return
 
@@ -377,7 +379,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 12. Using the `requests` library in Python
+    ## 11. Using the `requests` library in Python
 
     You can use any library for making HTTP requests in Python.
 
@@ -413,7 +415,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 13. Mini exercises
+    ## 12. Practical exercises
     - Find molecules with weight > 180
     - Find a specific SMILES
     - Return only `_psdi_smiles`
