@@ -119,12 +119,21 @@ def _(mo):
 
     https://pchprop-optimade.psdi.ac.uk/v1/structures
 
-    Alternatively, you can use `curl` instead:
+    Alternatively, you can use `curl` instead. Piping the output to `jq` will format the JSON so it's human-readable:
     ```
     curl -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" | jq
     ```
+    If `curl` or `jq` are not installed, install them first.
 
-    That should return a JSON document with a list of entries.
+    * Ubuntu/Debian:
+    `sudo apt-get install curl jq`
+
+    * macOS (Homebrew):
+    `brew install curl jq`
+
+    #### **Understanding the Response**
+
+    The query returns a JSON document adhering to the OPTIMADE specification.
 
     The response contains these top-level parts:
 
@@ -157,9 +166,17 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    Note that the data is stored in various *fields*, such as `elements`, `_psdi_inchi`, etc.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## 4. Provider-specific fields
 
-    In addition to standardized fields, OPTIMADE allows data providers to expose their own data using custom fields, which typically start with an underscore followed by a provider-specific prefix (e.g., `_psdi_aromatic_rings`).
+    In addition to standardized fields (e.g. `immutable_id`, `elements`, `nsites`), OPTIMADE allows data providers to expose their own data using custom fields, which typically start with an underscore followed by a provider-specific prefix (e.g., `_psdi_aromatic_rings`).
 
     These provider-specific fields make the OPTIMADE API highly flexible, enabling a wide range of domain-specific data to be shared while still following a common interface.
     """)
@@ -219,6 +236,8 @@ def _(mo):
     #### Browser version:
 
     https://pchprop-optimade.psdi.ac.uk/v1/structures?filter=_psdi_inchi_key%20%3D%20%22KAXYYLCSSXFXKR-UHFFFAOYSA-N%22
+
+    Note that filter values must be URL-encoded when passed as a query parameter.  For example, spaces become `%20`, `=` becomes `%3D`, and `"` becomes `%22`. Most browsers and HTTP clients handle this automatically.
 
     ### 6.4 Example: find records with a molecular weight above 200 and limit to 3 results per page
 
@@ -331,7 +350,7 @@ def _(mo):
 
     https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5&response_fields=last_modified,_psdi_inchi,_psdi_smiles
 
-    Then refine it:
+    Then refine it by adding a `_psdi_calculations._psdi_molecular_weight > 200` filter:
 
     https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5&filter=_psdi_calculations._psdi_molecular_weight%20%3E%20200&response_fields=last_modified,_psdi_inchi,_psdi_smiles
     """)
@@ -348,7 +367,7 @@ def _(mo):
     Install it with HTTP client support:
 
     ```bash
-    pip install optimade[http_client]
+    pip install 'optimade[http-client]'
     ```
 
     Minimal example:
@@ -356,7 +375,7 @@ def _(mo):
     from optimade.client import OptimadeClient
 
     client = OptimadeClient(
-        base_urls=["https://pchprop-optimade.psdi.ac.uk/v1"]
+        base_urls=["https://pchprop-optimade.psdi.ac.uk/"]
     )
 
     # The client defaults to the structures endpoint.
@@ -368,7 +387,7 @@ def _(mo):
     If you do not want to work with Python objects directly, the command-line tool is convenient too:
 
     ```bash
-    optimade-get --endpoint structures --filter '_psdi_calculations._psdi_molecular_weight > 200' https://pchprop-optimade.psdi.ac.uk/v1
+    optimade-get --endpoint structures --filter '_psdi_calculations._psdi_molecular_weight > 200' https://pchprop-optimade.psdi.ac.uk/
     ```
 
     More examples can be found [here](https://www.optimade.org/optimade-python-tools/latest/getting_started/client).
