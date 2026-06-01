@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.21.1"
+__generated_with = "0.23.6"
 app = marimo.App()
 
 
@@ -26,7 +26,7 @@ def _(mo):
 
     As an example, we will query the Physical Chemistry Properties (PChProp) data collection exposed by PSDI at:
 
-    https://pchprop-optimade.psdi.ac.uk/
+    https://index.psdi.ac.uk/optimade/pchprop
     """)
     return
 
@@ -73,23 +73,23 @@ def _(mo):
     mo.md(r"""
     In this tutorial, we use the following **base URL**:
 
-    https://pchprop-optimade.psdi.ac.uk/
+    https://index.psdi.ac.uk/optimade/pchprop
 
     If you enter this URL into your browser, you will see a list of available endpoints:
 
-    * **https://pchprop-optimade.psdi.ac.uk/v1/structures**
+    * **https://index.psdi.ac.uk/optimade/pchprop/v1/structures**
 
         This is the main endpoint used in this tutorial. It returns a list of entries (called *structures* in OPTIMADE terminology), which in this dataset correspond to molecules and their properties.
 
-    * **https://pchprop-optimade.psdi.ac.uk/v1/references**
+    * **https://index.psdi.ac.uk/optimade/pchprop/v1/references**
 
         This endpoint provides bibliographic references associated with the data, such as publications or datasets used as sources.
 
-    * **https://pchprop-optimade.psdi.ac.uk/v1/links**
+    * **https://index.psdi.ac.uk/optimade/pchprop/v1/links**
 
         This endpoint describes related OPTIMADE resources, such as other databases or providers that can be queried in a similar way.
 
-    * **https://pchprop-optimade.psdi.ac.uk/v1/info**
+    * **https://index.psdi.ac.uk/optimade/pchprop/v1/info**
 
         This endpoint provides metadata about the API itself, including available endpoints, supported features, and general information about the server.
 
@@ -117,11 +117,11 @@ def _(mo):
 
     You can open the endpoint directly in a browser:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures
 
     Alternatively, you can use `curl` instead. Piping the output to `jq` will format the JSON so it's human-readable:
     ```
-    curl -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" | jq
+    curl -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" | jq
     ```
     If `curl` or `jq` are not installed, install them first.
 
@@ -192,11 +192,11 @@ def _(mo):
 
     Use `page_limit` in a browser:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?page_limit=5
 
     Or, via `curl`:
     ```bash
-    curl -s "https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5" | jq
+    curl -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures?page_limit=5" | jq
     ```
     """)
     return
@@ -229,13 +229,13 @@ def _(mo):
 
     #### `Curl` version:
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'filter=_psdi_inchi_key = "KAXYYLCSSXFXKR-UHFFFAOYSA-N"' | jq
     ```
 
     #### Browser version:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?filter=_psdi_inchi_key%20%3D%20%22KAXYYLCSSXFXKR-UHFFFAOYSA-N%22
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?filter=_psdi_inchi_key%20%3D%20%22KAXYYLCSSXFXKR-UHFFFAOYSA-N%22
 
     Note that filter values must be URL-encoded when passed as a query parameter.  For example, spaces become `%20`, `=` becomes `%3D`, and `"` becomes `%22`. Most browsers and HTTP clients handle this automatically.
 
@@ -243,14 +243,14 @@ def _(mo):
 
     #### `Curl` version:
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'filter=_psdi_calculations._psdi_molecular_weight > 200' \
       --data-urlencode 'page_limit=3' | jq
     ```
 
     #### Browser version:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?filter=_psdi_calculations._psdi_molecular_weight%20%3E%20200&page_limit=3
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?filter=_psdi_calculations._psdi_molecular_weight%20%3E%20200&page_limit=3
 
     ### 6.5 Example: combine conditions
 
@@ -262,13 +262,13 @@ def _(mo):
 
     #### `Curl` version:
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'filter=_psdi_calculations._psdi_molecular_weight > 150 AND _psdi_calculations._psdi_hydrogen_bond_acceptors = 2' \
       --data-urlencode 'page_limit=3' | jq
     ```
 
     #### Browser version:
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?filter=_psdi_calculations._psdi_molecular_weight%20%3E%20150%20AND%20_psdi_calculations._psdi_hydrogen_bond_acceptors%20%3D%202&page_limit=3
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?filter=_psdi_calculations._psdi_molecular_weight%20%3E%20150%20AND%20_psdi_calculations._psdi_hydrogen_bond_acceptors%20%3D%202&page_limit=3
     """)
     return
 
@@ -286,14 +286,14 @@ def _(mo):
 
     You can construct a URL like this to see only the last_modified and _psdi_inchi fields for the first 3 entries:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=3&response_fields=last_modified,_psdi_inchi
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?page_limit=3&response_fields=last_modified,_psdi_inchi
 
     ### Using `curl`
 
     Alternatively, you can use `curl` with the -G option to encode query parameters:
 
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'response_fields=last_modified,_psdi_inchi' \
       --data-urlencode 'page_limit=3' | jq
     ```
@@ -318,14 +318,14 @@ def _(mo):
 
     For example, this is the first page:
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'page_limit=5' \
       --data-urlencode 'page_offset=0' | jq
     ```
 
     This is the next page:
     ```bash
-    curl -G -s "https://pchprop-optimade.psdi.ac.uk/v1/structures" \
+    curl -G -s "https://index.psdi.ac.uk/optimade/pchprop/v1/structures" \
       --data-urlencode 'page_limit=5' \
       --data-urlencode 'page_offset=5' | jq
     ```
@@ -348,11 +348,11 @@ def _(mo):
 
     For example:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5&response_fields=last_modified,_psdi_inchi,_psdi_smiles
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?page_limit=5&response_fields=last_modified,_psdi_inchi,_psdi_smiles
 
     Then refine it by adding a `_psdi_calculations._psdi_molecular_weight > 200` filter:
 
-    https://pchprop-optimade.psdi.ac.uk/v1/structures?page_limit=5&filter=_psdi_calculations._psdi_molecular_weight%20%3E%20200&response_fields=last_modified,_psdi_inchi,_psdi_smiles
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?page_limit=5&filter=_psdi_calculations._psdi_molecular_weight%20%3E%20200&response_fields=last_modified,_psdi_inchi,_psdi_smiles
     """)
     return
 
@@ -375,7 +375,7 @@ def _(mo):
     from optimade.client import OptimadeClient
 
     client = OptimadeClient(
-        base_urls=["https://pchprop-optimade.psdi.ac.uk/"]
+        base_urls=["https://index.psdi.ac.uk/optimade/pchprop"]
     )
 
     # The client defaults to the structures endpoint.
@@ -387,7 +387,7 @@ def _(mo):
     If you do not want to work with Python objects directly, the command-line tool is convenient too:
 
     ```bash
-    optimade-get --endpoint structures --filter '_psdi_calculations._psdi_molecular_weight > 200' https://pchprop-optimade.psdi.ac.uk/
+    optimade-get --endpoint structures --filter '_psdi_calculations._psdi_molecular_weight > 200' https://index.psdi.ac.uk/optimade/pchprop
     ```
 
     More examples can be found [here](https://www.optimade.org/optimade-python-tools/latest/getting_started/client).
@@ -420,7 +420,7 @@ def _(mo):
     }
 
     response = requests.get(
-        "https://pchprop-optimade.psdi.ac.uk/v1/structures",
+        "https://index.psdi.ac.uk/optimade/pchprop/v1/structures",
         params=params
     )
 
