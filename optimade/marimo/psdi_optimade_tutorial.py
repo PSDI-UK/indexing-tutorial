@@ -235,7 +235,7 @@ def _(mo):
 
     #### Browser version:
 
-    hhttps://index.psdi.ac.uk/optimade/pchprop/v1/structures?filter=_psdi_inchi_key%20%3D%20%22KAXYYLCSSXFXKR-UHFFFAOYSA-N%22
+    https://index.psdi.ac.uk/optimade/pchprop/v1/structures?filter=_psdi_inchi_key%20%3D%20%22KAXYYLCSSXFXKR-UHFFFAOYSA-N%22
 
     Note that filter values must be URL-encoded when passed as a query parameter.  For example, spaces become `%20`, `=` becomes `%3D`, and `"` becomes `%22`. Most browsers and HTTP clients handle this automatically.
 
